@@ -2399,3 +2399,7 @@ footer {
 	box-sizing: border-box;
 	padding: 4px
 }
+
+.touchpad-icon {
+	width: 36px
+}
