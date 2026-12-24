@@ -2322,3 +2322,93 @@ footer {
 		height: 41px
 	}
 }
+
+/* A little more space at both sides on computers */
+@media screen and (min-width:999px) {
+
+	.navbar,
+	.text-content,
+	.about-section,
+	.skills-section,
+	.projects-section-div {
+		width: 80%
+	}
+}
+
+/* ---------- Tech stack ---------- */
+.tech-stack-wrapper {
+	display: grid;
+	grid-template-columns: repeat(8, minmax(0, 1fr));
+	gap: 20px;
+	list-style: none
+}
+
+.tech-stack-box {
+	width: auto;
+	height: auto;
+	min-height: 150px;
+	padding: 20px 8px;
+	flex-direction: column;
+	gap: 14px;
+	border-radius: 24px
+}
+
+.tech-stack-box .tech-stack-logo,
+.tech-badge {
+	width: 64px;
+	height: 64px;
+	object-fit: contain
+}
+
+.tech-badge {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 14px;
+	font: 700 26px/1 "Fira Code", monospace;
+	letter-spacing: -1px
+}
+
+.tech-name {
+	color: var(--color-ddd-color);
+	font-size: 1.6rem;
+	font-weight: 500;
+	text-align: center
+}
+
+@media screen and (max-width:1250px) {
+	.tech-stack-wrapper {
+		grid-template-columns: repeat(6, minmax(0, 1fr))
+	}
+}
+
+@media screen and (max-width:850px) {
+	.tech-stack-wrapper {
+		grid-template-columns: repeat(4, minmax(0, 1fr))
+	}
+}
+
+@media screen and (max-width:500px) {
+	.tech-stack-wrapper {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 12px
+	}
+
+	.tech-stack-box {
+		min-height: 115px;
+		padding: 14px 4px;
+		gap: 10px;
+		border-radius: 18px
+	}
+
+	.tech-stack-box .tech-stack-logo,
+	.tech-badge {
+		width: 48px;
+		height: 48px
+	}
+
+	.tech-badge {
+		font-size: 20px;
+		border-radius: 11px
+	}
+}
