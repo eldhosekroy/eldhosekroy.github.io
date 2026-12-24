@@ -2010,14 +2010,227 @@ footer {
 	}
 }
 
+/* ---------- Layout fixes: stop content overlapping at any screen size ---------- */
 
+/* The purple glow must not make the page wider than the screen */
+html,
+body {
+	overflow-x: clip
+}
 
+/* Sections grow with their content instead of spilling into the next one */
+.landing-page-container {
+	height: auto;
+	min-height: calc(100vh - 115px);
+	padding: 40px 0
+}
 
+.text-content {
+	height: auto
+}
 
+#name,
+#work {
+	line-height: 1.2
+}
 
+#info-para {
+	line-height: 1.5
+}
 
+.about-info p {
+	line-height: 1.6
+}
 
+/* About: keep space between the text and the photo */
+.info-dp-section {
+	gap: 50px
+}
 
+.about-info,
+.dp,
+.info-div {
+	min-width: 0
+}
 
+.dp img {
+	width: 100%;
+	max-width: 300px;
+	height: auto
+}
 
+/* Project cards: grow with the text, and fit the picture to its space */
+.project-box {
+	height: auto;
+	min-height: 400px
+}
 
+.info-div {
+	height: auto;
+	padding: 40px
+}
+
+.image-div {
+	height: auto;
+	position: relative;
+	padding: 0
+}
+
+.image-div img {
+	position: absolute;
+	top: 70px;
+	left: 10px;
+	width: calc(100% - 10px);
+	height: calc(100% - 70px);
+	object-fit: cover
+}
+
+/* Footer: background and content share one box that can grow */
+footer {
+	display: grid
+}
+
+.footer-background,
+.footer-foreground {
+	grid-area: 1 / 1;
+	position: relative;
+	height: auto;
+	min-height: 100vh;
+	min-width: 0
+}
+
+.footer-foreground {
+	z-index: 2
+}
+
+.two-words {
+	height: auto;
+	min-height: 100px;
+	padding: 20px;
+	text-align: center
+}
+
+/* The invisible menu strip must not block clicks on the page */
+.hamburger {
+	left: 0;
+	pointer-events: none
+}
+
+#hamburger-button {
+	pointer-events: auto
+}
+
+@media screen and (max-width:998px) {
+	.info-dp-section {
+		gap: 40px
+	}
+
+	.project-box {
+		height: auto
+	}
+
+	.info-div {
+		height: auto
+	}
+
+	.image-div {
+		height: 380px;
+		padding: 0
+	}
+
+	.image-div img {
+		top: 0;
+		left: 80px;
+		width: calc(100% - 80px);
+		height: 100%
+	}
+}
+
+@media screen and (max-width:820px) {
+
+	/* Coffee button sits in the footer so it never covers the text */
+	body {
+		position: relative
+	}
+
+	#bmc-wbtn {
+		position: absolute !important;
+		left: 14px !important;
+		bottom: 95px !important;
+		width: 44px !important;
+		height: 44px !important;
+		z-index: 500 !important
+	}
+
+	/* Keep "Back to top" above the copyright line */
+	#backtotopbutton {
+		bottom: 90px
+	}
+
+	.footer-bottom {
+		padding: 0 20px;
+		text-align: center
+	}
+}
+
+@media screen and (max-width:768px) {
+	#hello-friend {
+		height: auto;
+		padding-bottom: 10px
+	}
+
+	.contact-btn-div {
+		height: auto;
+		padding-top: 35px
+	}
+}
+
+@media screen and (max-width:500px) {
+	html {
+		font-size: 50%
+	}
+
+	#hamburger {
+		margin-right: 0
+	}
+
+	.landing-page-container {
+		height: auto;
+		min-height: 75vh
+	}
+
+	#name,
+	#work {
+		font-size: clamp(3.2rem, 10.5vw, 5.5rem)
+	}
+
+	#work div {
+		margin-right: 8px
+	}
+
+	.about-section-container {
+		padding-top: 150px
+	}
+
+	.info-div {
+		padding: 30px
+	}
+
+	.image-div {
+		height: 220px
+	}
+
+	.image-div img {
+		left: 50px;
+		width: calc(100% - 50px)
+	}
+
+	.logos {
+		gap: 14px
+	}
+
+	.social-media-container a {
+		width: 52px;
+		height: 52px
+	}
+}
