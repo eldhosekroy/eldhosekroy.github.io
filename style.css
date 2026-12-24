@@ -2339,34 +2339,24 @@ footer {
 .tech-stack-wrapper {
 	display: grid;
 	grid-template-columns: repeat(8, minmax(0, 1fr));
-	gap: 20px;
+	gap: 24px;
 	list-style: none
 }
 
 .tech-stack-box {
 	width: auto;
 	height: auto;
-	min-height: 150px;
+	min-height: 160px;
 	padding: 20px 8px;
 	flex-direction: column;
-	gap: 14px;
+	gap: 16px;
 	border-radius: 24px
 }
 
-.tech-stack-box .tech-stack-logo,
-.tech-badge {
+.tech-stack-box .tech-stack-logo {
 	width: 64px;
 	height: 64px;
 	object-fit: contain
-}
-
-.tech-badge {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	border-radius: 14px;
-	font: 700 26px/1 "Fira Code", monospace;
-	letter-spacing: -1px
 }
 
 .tech-name {
@@ -2378,37 +2368,34 @@ footer {
 
 @media screen and (max-width:1250px) {
 	.tech-stack-wrapper {
-		grid-template-columns: repeat(6, minmax(0, 1fr))
-	}
-}
-
-@media screen and (max-width:850px) {
-	.tech-stack-wrapper {
 		grid-template-columns: repeat(4, minmax(0, 1fr))
 	}
 }
 
 @media screen and (max-width:500px) {
 	.tech-stack-wrapper {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 12px
+		gap: 8px
 	}
 
 	.tech-stack-box {
-		min-height: 115px;
-		padding: 14px 4px;
+		min-height: 100px;
+		padding: 12px 2px;
 		gap: 10px;
-		border-radius: 18px
+		border-radius: 16px
 	}
 
-	.tech-stack-box .tech-stack-logo,
-	.tech-badge {
-		width: 48px;
-		height: 48px
+	.tech-stack-box .tech-stack-logo {
+		width: 40px;
+		height: 40px
 	}
 
-	.tech-badge {
-		font-size: 20px;
-		border-radius: 11px
+	.tech-name {
+		font-size: 1.15rem
 	}
+}
+
+/* The SVG logos fill their whole frame, so shrink them to match the PNG ones */
+.tech-stack-box .tech-stack-logo[src$=".svg"] {
+	box-sizing: border-box;
+	padding: 4px
 }
