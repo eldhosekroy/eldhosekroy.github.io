@@ -2148,20 +2148,6 @@ footer {
 
 @media screen and (max-width:1440px) {
 
-	/* Coffee button sits in the footer so it never covers the text */
-	body {
-		position: relative
-	}
-
-	#bmc-wbtn {
-		position: absolute !important;
-		left: 14px !important;
-		bottom: 95px !important;
-		width: 44px !important;
-		height: 44px !important;
-		z-index: 500 !important
-	}
-
 	/* Keep "Back to top" above the copyright line */
 	#backtotopbutton {
 		bottom: 90px
@@ -2566,4 +2552,37 @@ footer {
 .light-mode .footer-bottom article,
 .light-mode .fa-copyright {
 	color: #3b2a6b
+}
+
+/* Keep the background glow from widening the page */
+body {
+	position: relative
+}
+
+/* ---------- Coffee button: always on screen ---------- */
+#bmc-wbtn {
+	z-index: 500 !important
+}
+
+/* Little side space here, so use the corner under "Back to top" */
+@media screen and (max-width:998px) {
+	#bmc-wbtn {
+		left: auto !important;
+		right: 12px !important;
+		bottom: 16px !important;
+		width: 48px !important;
+		height: 48px !important
+	}
+
+	.footer-bottom {
+		padding: 0 68px
+	}
+}
+
+/* Open the coffee window on the same side as the button */
+@media screen and (min-width:480px) and (max-width:998px) {
+	#bmc-iframe {
+		left: auto !important;
+		right: 12px !important
+	}
 }
