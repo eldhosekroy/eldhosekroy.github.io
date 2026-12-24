@@ -2146,7 +2146,7 @@ footer {
 	}
 }
 
-@media screen and (max-width:820px) {
+@media screen and (max-width:1440px) {
 
 	/* Coffee button sits in the footer so it never covers the text */
 	body {
@@ -2232,5 +2232,93 @@ footer {
 	.social-media-container a {
 		width: 52px;
 		height: 52px
+	}
+}
+
+/* ---------- Use the full width: no big empty strips at the sides ---------- */
+.navbar,
+.hamburgerbase,
+.text-content,
+.about-section,
+.skills-section,
+.projects-section-div {
+	width: 88%;
+	max-width: 2200px
+}
+
+.project-boxes-div {
+	padding: 50px 0
+}
+
+.sectionHeadingP {
+	flex: 1;
+	width: auto
+}
+
+@media screen and (min-width:999px) {
+
+	#name,
+	#work {
+		font-size: clamp(8rem, 7.4vw, 12rem)
+	}
+
+	#info-para {
+		width: 60%;
+		font-size: clamp(2rem, 1.5vw, 2.6rem)
+	}
+
+	.about-info p {
+		font-size: clamp(2rem, 1.5vw, 2.5rem)
+	}
+
+	.dp img {
+		max-width: 400px
+	}
+
+	.dp::before,
+	.dp::after {
+		width: min(100%, 400px);
+		height: auto;
+		aspect-ratio: 1
+	}
+
+	.tech-stack-wrapper {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+		gap: 30px
+	}
+
+	.tech-stack-box {
+		width: 100%
+	}
+
+	.tech-stack-box img {
+		width: 110px
+	}
+
+	.project-box {
+		min-height: 440px
+	}
+
+	.info-div {
+		padding: 40px 60px
+	}
+}
+
+@media screen and (max-width:500px) {
+	#backtotopbutton {
+		right: 0;
+		width: 2rem
+	}
+}
+
+@media screen and (max-width:360px) {
+	.footer-avatar-container {
+		width: 180px
+	}
+
+	.footer-avatar-eye {
+		width: 41px;
+		height: 41px
 	}
 }
